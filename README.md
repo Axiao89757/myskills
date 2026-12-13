@@ -5,17 +5,6 @@
 - **手动触发（30 个）**　先在引擎里点名，再输入任务。下面每个手动条目都列出三个引擎的入口，任选一个，后面空一格接示例内容。
 - **可自动匹配（9 个）**　直接描述任务，模型根据 Skill 的描述决定是否加载。需要确保选中时，也可以手动点名。
 
-### 同一个任务，在不同引擎里怎么输入
-
-假设已经安装并加载本库的独立 Skill，想把订单导出的工作交给下个会话。
-
-- [Codex CLI / IDE](https://developers.openai.com/codex/skills/)　输入 `$` 选中 Skill，或从 `/skills` 选择。完整输入为 `$handoff 记录订单导出的进度和下一步。`
-- [Claude Code](https://code.claude.com/docs/en/skills)　`/handoff 记录订单导出的进度和下一步。`
-- [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md)　`/skill:handoff 记录订单导出的进度和下一步。`
-- [Gemini CLI](https://geminicli.com/docs/cli/skills/)　先用 `/skills list` 确认已发现该条目。输入“把订单导出的进度和下一步整理成交接文档，供下个会话继续。”模型匹配后会请求激活，请核对名称再确认。官方文档未说明如何强制点名或保证仅手动触发。
-
-分类依据为本库的 `SKILL.md` 和 `agents/openai.yaml`。30 个手动条目同时声明了 `disable-model-invocation: true` 和 `allow_implicit_invocation: false`。客户端是否执行这些设置取决于引擎支持情况。
-
 ## 高频工作流
 
 以下示例采用 Codex CLI 写法。每个步骤单独发送，等上一步完成后再继续。
