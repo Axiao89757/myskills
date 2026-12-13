@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "repo": "mattpocock/skills",
+    "items": {
+      "setup-matt-pocock-skills": "skills/engineering/setup-matt-pocock-skills",
+      "grill-me": "skills/productivity/grill-me",
+      "grilling": "skills/productivity/grilling",
+      "grill-with-docs": "skills/engineering/grill-with-docs",
+      "domain-modeling": "skills/engineering/domain-modeling",
+      "prototype": "skills/engineering/prototype",
+      "to-spec": "skills/engineering/to-spec",
+      "to-tickets": "skills/engineering/to-tickets",
+      "implement-spec": "skills/engineering/implement-spec",
+      "tdd": "skills/engineering/tdd",
+      "diagnosing-bugs": "skills/engineering/diagnosing-bugs",
+      "code-review": "skills/engineering/code-review",
+      "improve-codebase-architecture": "skills/engineering/improve-codebase-architecture",
+      "matt-teach": "skills/productivity/teach",
+      "writing-for-agents": "skills/productivity/writing-for-agents",
+      "handoff": "skills/productivity/handoff",
+      "retro": "skills/engineering/retro"
+    }
+  },
+  "pstack": {
+    "repo": "backnotprop/pstack",
+    "items": {
+      "how": "skills/how",
+      "why": "skills/why",
+      "arena": "skills/arena",
+      "no-comments": "skills/no-comments",
+      "create-verification-skill": "skills/create-verification-skill",
+      "maintain-verification-skill": "skills/maintain-verification-skill",
+      "benchmark-checklist": "skills/benchmark-checklist",
+      "blast-radius": "skills/blast-radius",
+      "pstack-teach": "skills/teach",
+      "unslop": "skills/unslop",
+      "in-your-own-words": "skills/in-your-own-words",
+      "bro": "skills/bro",
+      "reframe": "skills/reframe",
+      "sharpen": "skills/sharpen",
+      "correct": "skills/correct",
+      "no-prose": "skills/no-prose",
+      "show-me-your-work": "skills/show-me-your-work",
+      "ketchup": "skills/ketchup",
+      "recall": "skills/recall",
+      "reflect": "skills/reflect"
+    }
+  },
+  "caveman": {
+    "repo": "JuliusBrussee/caveman",
+    "items": {
+      "caveman": "skills/caveman"
+    }
+  },
+  "demolab": {
+    "repo": "google-gemini/demolab",
+    "items": {
+      "gemini-frontend-design": "skills/gemini-frontend-design"
+    }
+  }
+}

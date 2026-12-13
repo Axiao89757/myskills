@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+import json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+caller = Path.cwd()
+os.chdir(root)
+sources = json.loads(Path('sources.json').read_text())
+
+def git(*args, cwd=root):
+    return subprocess.check_output(['git', *args], cwd=cwd, text=True).strip()
+
+def sync():
+    if not git('branch','--list','upstream'):
+        git('branch','upstream','origin/upstream')
+    lock = {}
+    with tempfile.TemporaryDirectory(dir=root) as temp:
+        stage = Path(temp)
+        for key, source in sources.items():
+            repo = Path('.cache') / key
+            url = 'https://github.com/' + source['repo'] + '.git'
+            if not repo.exists():
+                git('clone','--depth=1','--filter=blob:none','--sparse',url,repo)
+            git('fetch','-q','--depth=1',url,'HEAD',cwd=repo)
+            rev = git('rev-parse','FETCH_HEAD',cwd=repo)
+            lock[key] = dict(url=url,commit=rev)
+            print(key,rev,flush=True)
+            git('checkout','-q','--detach',rev,cwd=repo)
+            git('sparse-checkout','set',*source['items'].values(),cwd=repo)
+            for name, path in source['items'].items():
+                src = repo / path
+                if not (src/'SKILL.md').is_file() or src.is_symlink() or any(p.is_symlink() for p in src.rglob('*')):
+                    sys.exit('Missing or linked source: '+path)
+                dest = stage/'skills'/name
+                shutil.copytree(src,dest)
+                f = dest/'SKILL.md'
+                data = f.read_text()
+                if name != src.name:
+                    f.write_text(re.sub('(?m)^name: '+re.escape(src.name)+'$', 'name: '+name,data,count=1))
+                if 'name: '+name not in f.read_text().split('---')[1].splitlines():
+                    sys.exit('Unexpected name: '+name)
+            for license in repo.glob('LICENSE*'):
+                shutil.copyfile(license,stage/(key+'-'+license.name))
+        (stage/'lock.json').write_text(json.dumps(lock,indent=2)+'\n')
+        work = stage/'checkout'
+        git('worktree','add','-q',work,'upstream')
+        try:
+            git('rm','-q','-rf','--ignore-unmatch','skills','*-LICENSE*','lock.json',cwd=work)
+            for p in list(stage.iterdir()):
+                if p != work:
+                    p.rename(work/p.name)
+            git('add','-A',cwd=work)
+            if git('status','--porcelain',cwd=work):
+                git('commit','-qm','Refresh selected upstream skills',cwd=work)
+        finally:
+            git('worktree','remove','--force',work)
+    print(git('diff','--stat','main...upstream'))
+
+def link(engine, folder):
+    target = (caller / folder).resolve(strict=True) / {'codex':'.agents','pi':'.pi','claude':'.claude','gemini':'.gemini'}[engine] / 'skills'
+    pending = []
+    for src in sorted((root/'skills').iterdir()):
+        if not (src/'SKILL.md').is_file():
+            continue
+        dest = target/src.name
+        if dest.is_symlink() and dest.resolve()==src:
+            continue
+        if os.path.lexists(dest):
+            sys.exit('Conflict: '+str(dest))
+        pending.append((dest,src))
+    target.mkdir(parents=True,exist_ok=True)
+    for dest,src in pending:
+        dest.symlink_to(src)
+    print(target,len(pending),'new links')
+
+if sys.argv[1:] == ['sync']:
+    sync()
+elif len(sys.argv)==4 and sys.argv[1]=='link':
+    link(*sys.argv[2:])
+else:
+    sys.exit('kit sync | kit link codex|pi|claude|gemini PROJECT')
