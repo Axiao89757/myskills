@@ -73,7 +73,3 @@
 - [show-me-your-work](skills/show-me-your-work/SKILL.md) · 逐条记录决策、理由、证据和结果。“迁移数据库时，把每项关键选择、备选方案、验证命令和结果记到迁移日志里。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/show-me-your-work)
 - [reflect](skills/reflect/SKILL.md) · 从当前对话提炼经验，提出对已有 Skill 的具体修改。“这次我反复提醒你保留上游版本。找出适合记录这条经验的现有 Skill，给出具体改法。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/reflect)
 - [retro](skills/retro/SKILL.md) · 复盘会话，提出工具、导航和检查改进。“这次修复为什么跑了五轮测试才发现配置错误？建议一个能更早发现它的检查。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro)
-
-## 上游更新
-
-更新时对比链接中的版本、上游最新版与本地修改，保留个人调整，并更新已同步的链接。
