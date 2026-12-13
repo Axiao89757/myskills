@@ -1,4 +1,4 @@
-# MyKit
+# MySkills
 
 在 main 分支维护自己的 Skill。上游分支 upstream 只保存按 sources.json 筛选、统一入口名称后的文件、许可证和 lock.json。锁文件记录四个仓库的 URL 和提交版本。需要 Python 3 和 Git。
 
