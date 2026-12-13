@@ -1,5 +1,7 @@
 # MySkills
 
+[想清需求](#想清需求) · [开发功能](#开发功能) · [做界面](#做界面) · [修复与审查](#修复与审查) · [读懂代码](#读懂代码) · [调整沟通](#调整沟通) · [交接与复盘](#交接与复盘) · [改进Agent](#改进agent)
+
 ## 高频工作流
 
 - **开发新功能**　`grill-me` → `to-spec` → `to-tickets` → `implement-spec`
@@ -9,67 +11,65 @@
 - **读代码**　`how` 看实现，`why` 查原因
 - **换会话**　`handoff` 交接，`recall` 找回进度
 
-## Skill 清单
+## 想清需求
 
-### 需求澄清与业务建模
+- 问清需求 → **[grill-me](skills/grill-me/SKILL.md)**　“谁能导出订单？能导出哪些字段？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grill-me)
+- 边问边记决策 → **[grill-with-docs](skills/grill-with-docs/SKILL.md)**　“把部分退款的规则和理由写下来。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/grill-with-docs)
+- 统一业务术语 → [domain-modeling](skills/domain-modeling/SKILL.md)　“代码里的客户和账户是一回事吗？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling)
+- 分轮追问 → [grilling](skills/grilling/SKILL.md)　“先定角色，再按角色逐项确认权限。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling)
 
-- **[grill-me](skills/grill-me/SKILL.md)** · 追问未定的需求与方案。“我想让订单支持批量导出。先问清谁能导出、能导出哪些字段。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grill-me)
-- **[grill-with-docs](skills/grill-with-docs/SKILL.md)** · 调用 grilling 和 domain-modeling，边问边记。“跟我逐条确认会员续费规则，把术语和已经确定的取舍写进项目文档。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/grill-with-docs)
-- [grilling](skills/grilling/SKILL.md) · 按决策依赖分轮提问。“先问我哪些人能看报表，确定权限后再问导出范围，每轮只问一个问题。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling)
-- [domain-modeling](skills/domain-modeling/SKILL.md) · 核对代码与业务定义，维护术语表和决策记录。“检查代码里的“客户”和“账户”能否一一对应，把结论和反例写进术语表。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling)
+## 开发功能
 
-### 原型与前端设计
+- 写需求规格 → **[to-spec](skills/to-spec/SKILL.md)**　“把刚才的导出规则写成可验收的规格。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-spec)
+- 拆开发任务 → **[to-tickets](skills/to-tickets/SKILL.md)**　“哪些任务能并行，哪些要先做？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-tickets)
+- 按规格实现 → **[implement-spec](skills/implement-spec/SKILL.md)**　“按依赖顺序完成导出任务并验证。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/implement-spec)
+- 初始化项目 → [setup-matt-pocock-skills](skills/setup-matt-pocock-skills/SKILL.md)　“配好任务跟踪、标签和文档目录。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/setup-matt-pocock-skills)
 
-- **[prototype](skills/prototype/SKILL.md)** · 用一次性原型验证交互或逻辑。“用假数据做两个可点击的筛选方案，让我比较侧栏和顶部筛选条。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/prototype)
-- **[gemini-frontend-design](skills/gemini-frontend-design/SKILL.md)** · 设计布局、字体、配色和动效，检查实际渲染。“重做摄影作品首页，让照片占据首屏，并检查手机上的裁切效果。” [来源](https://github.com/google-gemini/demolab/tree/482f4ef68d6faf4daca4443aca7a63d073f8f21d/skills/gemini-frontend-design)
+## 做界面
 
-### 项目配置与功能交付
+- 试交互 → **[prototype](skills/prototype/SKILL.md)**　“做个能点的筛选抽屉，先用假数据。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/prototype)
+- 做正式页面 → **[gemini-frontend-design](skills/gemini-frontend-design/SKILL.md)**　“重做商品列表页，检查手机端布局。” [来源](https://github.com/google-gemini/demolab/tree/482f4ef68d6faf4daca4443aca7a63d073f8f21d/skills/gemini-frontend-design)
+- 比较多个方案 → [arena](skills/arena/SKILL.md)　“让三个 Agent 各做一版首页，再择优组合。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/arena)
 
-- [setup-matt-pocock-skills](skills/setup-matt-pocock-skills/SKILL.md) · 配置任务跟踪、标签和文档目录。“这个项目用 GitHub Issues 跟踪任务，帮我配置标签和规格文档目录。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/setup-matt-pocock-skills)
-- **[to-spec](skills/to-spec/SKILL.md)** · 把讨论结果写成规格并发布到任务系统。“把刚确认的 CSV 导出需求写成规格，包含权限、空结果和验收条件，发布到项目任务系统。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-spec)
-- **[to-tickets](skills/to-tickets/SKILL.md)** · 拆成可独立验收的任务，标出依赖。“把导出规格拆成可独立验收的任务，标出哪些能并行做。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-tickets)
-- **[implement-spec](skills/implement-spec/SKILL.md)** · 按规格和任务依赖组织实现与审查。“按依赖顺序完成导出任务，逐项跑验收测试并审查改动。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/implement-spec)
-- [arena](skills/arena/SKILL.md) · 让多个 Agent 独立完成同一任务，择优组合。“让三个 Agent 分别设计空状态页面，比较后把最好的文案和布局合到一版。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/arena)
+## 修复与审查
 
-### 代码理解与架构改进
+- 定位 → **[diagnosing-bugs](skills/diagnosing-bugs/SKILL.md)**　“Bug 切换账号偶尔串头像，怎么稳定复现？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs)
+- 先写测试 → **[tdd](skills/tdd/SKILL.md)**　“用失败测试复现重复扣款，再修复。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd)
+- 审查当前改动 → **[code-review](skills/code-review/SKILL.md)**　“这个 PR 漏了哪些权限检查？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review)
+- 排查连带影响 → [blast-radius](skills/blast-radius/SKILL.md)　“新增退款状态会弄坏旧版客户端吗？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/blast-radius)
+- 核实性能数据 → [benchmark-checklist](skills/benchmark-checklist/SKILL.md)　“首屏快了 40%，两次测试条件一致吗？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/benchmark-checklist)
+- 新建验收流程 → [create-verification-skill](skills/create-verification-skill/SKILL.md)　“把注册到退出的操作做成可复用的验收 Skill。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/create-verification-skill)
+- 更新验收流程 → [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md)　“改成验证码登录后，重跑并修订旧步骤。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/maintain-verification-skill)
 
-- **[how](skills/how/SKILL.md)** · 追踪代码执行路径和模块职责。“从点击“保存”开始，带我沿着调用链找到最终写数据库的位置。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/how)
-- **[why](skills/why/SKILL.md)** · 查提交和 PR 讨论，区分原始决策与推测。“查一下提交和 PR，找出订单号从自增整数改成字符串的原因。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/why)
-- [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) · 生成架构改进报告，再讨论选中的方案。“退款逻辑散在三个模块里。分析依赖，列出能独立推进的重构方案。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/improve-codebase-architecture)
-- [no-comments](skills/no-comments/SKILL.md) · 调用 Comment Sicko 审查注释，修正采纳的问题。“检查这次改动里的注释，删掉重复代码含义的部分，保留解释兼容性限制的内容。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/no-comments)
+## 读懂代码
 
-### 调试、测试与审查
+- 看执行流程 → **[how](skills/how/SKILL.md)**　“点保存后，数据经过哪些模块？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/how)
+- 查设计原因 → **[why](skills/why/SKILL.md)**　“当初为什么选 Redis？找出相关提交。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/why)
+- 讲透现有代码 → [pstack-teach](skills/pstack-teach/SKILL.md)　“结合实现和历史，讲清登录会话是怎么设计的。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/teach)
+- 系统学新知识 → [matt-teach](skills/matt-teach/SKILL.md)　“把数据库事务分成三课，每课一道练习。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/teach)
+- 规划重构 → [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md)　“退款逻辑散在三处，先改哪里最合适？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/improve-codebase-architecture)
+- 审查代码注释 → [no-comments](skills/no-comments/SKILL.md)　“去掉重复解释代码的注释，保留兼容性原因。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/no-comments)
 
-- **[diagnosing-bugs](skills/diagnosing-bugs/SKILL.md)** · 建立可重复的复现步骤，逐个排查原因。“切换账号后偶尔看到上个账号的头像。先找到稳定复现步骤，再定位是哪层缓存没有刷新。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs)
-- **[tdd](skills/tdd/SKILL.md)** · 先写失败测试，再实现和重构。“先写一个能复现重复提交的失败测试，再用最小改动让它通过。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd)
-- **[code-review](skills/code-review/SKILL.md)** · 对照仓库规范和需求检查改动。“对照导出规格审查当前分支，重点检查权限遗漏和空数据处理。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review)
-- [blast-radius](skills/blast-radius/SKILL.md) · 追查间接影响，用真实代码验证关键假设。“订单状态新增“部分退款”，查出哪些旧客户端和报表会受影响，并验证关键路径。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/blast-radius)
-- [benchmark-checklist](skills/benchmark-checklist/SKILL.md) · 核查性能测量是否可信、可重复。“报告说首屏快了 40%，检查两次测试的设备、缓存和样本量是否可比。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/benchmark-checklist)
-- [create-verification-skill](skills/create-verification-skill/SKILL.md) · 创建按用户操作验证项目的 Skill。“把注册、登录、退出整理成可重复执行的验收 Skill，每步写明预期结果。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/create-verification-skill)
-- [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) · 逐项实测并更新项目验证步骤和功能清单。“登录改成邮箱验证码了。实际跑一遍原有验收流程，更新失效步骤。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/maintain-verification-skill)
+## 调整沟通
 
-### 学习与写作
+- 确认理解 → [in-your-own-words](skills/in-your-own-words/SKILL.md)　“动手前，复述一下我要解决的问题。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/in-your-own-words)
+- 写准指令 → [sharpen](skills/sharpen/SKILL.md)　“把“优化列表”改成只针对首屏加载的验收要求。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/sharpen)
+- 找专业说法 → [reframe](skills/reframe/SKILL.md)　“两人编辑时后保存的覆盖前一个，这叫什么？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/reframe)
+- 听懂上一条 → [bro](skills/bro/SKILL.md)　“用抢最后一张票的例子解释刚才那段话。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/bro)
+- 持续精简回复 → [caveman](skills/caveman/SKILL.md)　“接下来先给结论，保留命令和报错原文。” [来源](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman)
+- 润色文稿 → [unslop](skills/unslop/SKILL.md)　“删掉发版说明里的套话，保留具体变化。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/unslop)
 
-- [pstack-teach](skills/pstack-teach/SKILL.md) · 结合 how 和 why 讲清实现与设计原因。“结合代码和提交记录，给我讲清订单为什么要先写本地事件表再发消息。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/teach)
-- [matt-teach](skills/matt-teach/SKILL.md) · 在工作区组织课程、练习和参考资料。“用这个项目教我数据库事务，分三课，每课留一道能在本地运行的练习。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/teach)
-- [writing-for-agents](skills/writing-for-agents/SKILL.md) · 编写 Agent 能准确执行的说明。“重写 AGENTS.md 的测试说明，让新 Agent 能判断该跑哪些命令、怎样算通过。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/writing-for-agents)
-- [unslop](skills/unslop/SKILL.md) · 删除套话，改写生硬的表达。“删掉这篇发版说明里的套话，保留用户能感受到的变化和具体数字。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/unslop)
-- [no-prose](skills/no-prose/SKILL.md) · 把可执行的规则改成自动检查，精简剩余说明。“把 AGENTS.md 里能由格式化工具检查的规则移到配置里，精简剩余说明。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/no-prose)
+## 交接与复盘
 
-### 沟通与反馈
+- 准备换会话 → **[handoff](skills/handoff/SKILL.md)**　“给下个会话留下复现命令和未解决的问题。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/handoff)
+- 恢复旧任务 → **[recall](skills/recall/SKILL.md)**　“上周的导出功能做到哪了？对照当前分支看看。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/recall)
+- 追上本轮进度 → [ketchup](skills/ketchup/SKILL.md)　“我离开后改了什么？还有什么等我决定？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/ketchup)
+- 记录关键决策 → [show-me-your-work](skills/show-me-your-work/SKILL.md)　“迁移过程中记下每次选择的依据和验证结果。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/show-me-your-work)
+- 复盘工作过程 → [retro](skills/retro/SKILL.md)　“这次为什么返工五轮？哪个检查可以提前？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro)
 
-- [in-your-own-words](skills/in-your-own-words/SKILL.md) · 让 Agent 复述我的目标和问题。“动手前先复述一下，我希望 Orca 和终端分别使用哪个模型提供方？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/in-your-own-words)
-- [bro](skills/bro/SKILL.md) · 用大白话重说上一条回复。“把刚才关于事务隔离的回答用两个人同时抢最后一张票的例子讲一遍。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/bro)
-- [caveman](skills/caveman/SKILL.md) · 先给结论，精简聊天回复并保留技术细节。“开启极简模式，接下来先给结论，保留必要的命令和错误原文。” [来源](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman)
-- [reframe](skills/reframe/SKILL.md) · 找到问题的专业说法和对应案例。“两个人同时编辑，后保存的人把前一个人的修改冲掉了。这个问题专业上叫什么？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/reframe)
-- [sharpen](skills/sharpen/SKILL.md) · 保持范围不变，把任务要求写得更精准。“把“优化订单列表”改成能验收的指令，只关注首次加载速度，缺少的指标留给我确认。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/sharpen)
-- [correct](skills/correct/SKILL.md) · 用结构、类型或测试阻止同类错误。“金额单位又被弄混了。用类型或测试防止把分当成元传给接口。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/correct)
+## 改进Agent
 
-### 进度、交接与复盘
-
-- [ketchup](skills/ketchup/SKILL.md) · 汇总自上次发言以来的变化和待决定事项。“我离开这段时间改了什么？把还需要我决定的事项和选项列出来。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/ketchup)
-- **[handoff](skills/handoff/SKILL.md)** · 将当前会话压缩成交接文档。“把当前排查进度交给下个会话，附上复现命令、已排除的原因和下一步。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/handoff)
-- **[recall](skills/recall/SKILL.md)** · 结合可访问的历史对话、项目现状与共享记录恢复进度。“帮我找回上周做的订单导出任务，结合历史会话和当前分支确认还差什么。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/recall)
-- [show-me-your-work](skills/show-me-your-work/SKILL.md) · 逐条记录决策、理由、证据和结果。“迁移数据库时，把每项关键选择、备选方案、验证命令和结果记到迁移日志里。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/show-me-your-work)
-- [reflect](skills/reflect/SKILL.md) · 从当前对话提炼经验，提出对已有 Skill 的具体修改。“这次我反复提醒你保留上游版本。找出适合记录这条经验的现有 Skill，给出具体改法。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/reflect)
-- [retro](skills/retro/SKILL.md) · 复盘会话，提出工具、导航和检查改进。“这次修复为什么跑了五轮测试才发现配置错误？建议一个能更早发现它的检查。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro)
+- 改进已有 → [reflect](skills/reflect/SKILL.md)　“Skill 这次纠正的经验应该写进哪个 Skill？” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/reflect)
+- 防止反复犯错 → [correct](skills/correct/SKILL.md)　“用类型或测试阻止把分当成元传给接口。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/correct)
+- 写 → [writing-for-agents](skills/writing-for-agents/SKILL.md)　“Agent 指南 在 AGENTS.md 写清测试命令和通过标准。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/writing-for-agents)
+- 精简规则文档 → [no-prose](skills/no-prose/SKILL.md)　“把能自动检查的格式要求移到 lint 配置里。” [来源](https://github.com/backnotprop/pstack/tree/a1940ee2ebf6759bf801878b114f895d40dd0e50/skills/no-prose)
