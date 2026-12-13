@@ -1,6 +1,6 @@
 # MySkills
 
-**39 个 Skill** · 9 个可自动匹配 · 30 个仅手动触发 · 8 个分类 · 14 个高频 Skill · 6 条常用工作流
+**40 个 Skill** · 9 个可自动匹配 · 31 个仅手动触发 · 8 个分类 · 14 个高频 Skill · 6 条常用工作流
 
 [想清需求](#想清需求) · [开发功能](#开发功能) · [做界面](#做界面) · [修复与审查](#修复与审查) · [读懂代码](#读懂代码) · [调整沟通](#调整沟通) · [交接与复盘](#交接与复盘) · [改进Agent](#改进agent)
 
@@ -25,6 +25,7 @@
 - 写需求规格 → **[to-spec](skills/to-spec/SKILL.md)**　“把刚才的导出规则写成可验收的规格。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-spec)
 - 拆开发任务 → **[to-tickets](skills/to-tickets/SKILL.md)**　“哪些任务能并行，哪些要先做？” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/to-tickets)
 - 按规格实现 → **[implement-spec](skills/implement-spec/SKILL.md)**　“按依赖顺序完成导出任务并验证。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/implement-spec)
+- 分诊 Issue / PR → [triage](skills/triage/SKILL.md)　“看看 #42 是 Bug 还是新需求，核实后写好交付说明。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/triage)
 - 初始化项目 → [setup-matt-pocock-skills](skills/setup-matt-pocock-skills/SKILL.md)　“配好任务跟踪、标签和文档目录。” [来源](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/setup-matt-pocock-skills)
 
 ## 做界面
