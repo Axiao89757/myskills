@@ -201,6 +201,18 @@ finishing.
     keep headlines whole without `<br><em>` italic splits, and avoid em-dashes
     or spaced en-dashes in generated copy (always preserve user-supplied text
     verbatim).
+-   **No tutorial micro-copy or duplicate collection views**: In workspaces and
+    report views, omit self-evident interaction hints beneath images or controls
+    (such as *"Click to zoom"* or *"Use arrows to switch"*) when cursor, hover,
+    or icon affordances already make them obvious. Do not render the same item
+    set twice on one screen (such as a top pill switcher stacked above a full
+    vertical list of the same items) - pick one primary navigation pattern.
+-   **Avoid ad-blocker-hostile CSS class prefixes**: Never prefix CSS classes or
+    IDs with terms commonly targeted by cosmetic ad-block filter lists (`ad-`,
+    `ads-`, `adv-`, `advert-`, `banner-`, `promo-`, `sponsor-`), even for
+    legitimate domain abbreviations (e.g., `advisor` -> `adv-`). Use
+    unambiguous domain prefixes instead so real browsers with extensions never
+    silently hide content.
 
 ## 5. Pre-Delivery Checklist & Full-Page Visual Critique
 
@@ -224,12 +236,15 @@ finishing.
         fake `"LIVE"`/`"SCROLL"` cues, at most one primary CTA button per
         content section (non-button controls for mode/filter/size choices), and
         zero nested card-in-card boxes.
-    -   [ ] **Copy & transition hygiene**: Headings (`<h1>`-`<h3>`) lead with
-        user benefits rather than raw numbers or specs (`"Instant local
-        reasoning"`, not `"256 GB RAM Tier"`), headlines stay whole without
-        `<br><em>` italic splits, generated copy in HTML and JS contains zero
-        em-dashes or spaced en-dashes, CSS transitions name explicit properties
-        (never `transition: all` / `transition-all`), and
+    -   [ ] **Copy, selector & transition hygiene**: Headings (`<h1>`-`<h3>`)
+        lead with user benefits rather than raw numbers or specs (`"Instant
+        local reasoning"`, not `"256 GB RAM Tier"`), headlines stay whole
+        without `<br><em>` italic splits, generated copy contains zero
+        em-dashes, spaced en-dashes, or obvious tutorial micro-copy, no
+        collection is rendered twice on the same screen, CSS classes avoid
+        ad-blocker prefixes (`ad-`, `ads-`, `adv-`, `advert-`, `banner-`,
+        `promo-`, `sponsor-`), CSS transitions name explicit properties (never
+        `transition: all` / `transition-all`), and
         `@media (prefers-reduced-motion: reduce)` is honored.
 
 2.  **Inspect the rendered site across sections and viewports**:
